@@ -52,7 +52,7 @@ class MCPClient {
       // and tools that require auth will prompt for it later
       const headers = {
         "Content-Type": "application/json",
-        "Authorization": this.customerAccessToken || ""
+        ...(this.customerAccessToken && { "Authorization": `Bearer ${this.customerAccessToken}` })
       };
 
       const response = await this._makeJsonRpcRequest(
@@ -190,7 +190,7 @@ class MCPClient {
 
       const headers = {
         "Content-Type": "application/json",
-        "Authorization": accessToken
+        ...(accessToken && { "Authorization": `Bearer ${accessToken}` })
       };
 
       try {
